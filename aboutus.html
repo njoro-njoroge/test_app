@@ -1,471 +1,494 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us | ClearWork</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us | ClearWork</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-    body {
-      background: linear-gradient(145deg, #f4f7fc 0%, #eef2f5 100%);
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.5;
-      color: #1a2c3e;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+      body {
+        background: linear-gradient(145deg, #f4f7fc 0%, #eef2f5 100%);
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        line-height: 1.5;
+        color: #1a2c3e;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
 
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      width: 100%;
-    }
-
-    /* Header */
-    .site-header {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      padding: 1rem 0;
-    }
-
-    .nav-wrapper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-    }
-
-    .logo {
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #1e4b6e, #2c7da0);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      font-weight: 500;
-      color: #2c3e4e;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: #1f6392;
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1px solid #cbdde6;
-      padding: 0.5rem 1.2rem;
-      border-radius: 40px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-      color: #1e4b6e;
-    }
-
-    .btn-outline:hover {
-      background: #1e4b6e;
-      border-color: #1e4b6e;
-      color: white;
-    }
-
-    /* About Hero */
-    .about-hero {
-      padding: 4rem 0 2rem;
-      text-align: center;
-    }
-
-    .about-hero h1 {
-      font-size: 3rem;
-      font-weight: 800;
-      background: linear-gradient(to right, #1c3e55, #2c7da0);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-      margin-bottom: 1rem;
-    }
-
-    .about-hero p {
-      font-size: 1.2rem;
-      color: #4a6f89;
-      max-width: 650px;
-      margin: 0 auto;
-    }
-
-    /* Mission Box */
-    .mission {
-      padding: 2rem 0;
-    }
-
-    .mission-box {
-      background: white;
-      border-radius: 1.5rem;
-      padding: 2.5rem;
-      text-align: center;
-      border: 1px solid #e9edf2;
-    }
-
-    .mission-box h2 {
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
-      color: #1a2c3e;
-    }
-
-    .mission-box p {
-      font-size: 1.1rem;
-      color: #4f6e86;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    /* Story Section */
-    .story {
-      padding: 2rem 0;
-    }
-
-    .story-content {
-      background: white;
-      border-radius: 1.5rem;
-      padding: 2rem;
-      border: 1px solid #e9edf2;
-    }
-
-    .story-content h2 {
-      font-size: 1.6rem;
-      margin-bottom: 1rem;
-      color: #1a2c3e;
-    }
-
-    .story-content p {
-      color: #3a5468;
-      margin-bottom: 1rem;
-      line-height: 1.7;
-    }
-
-    /* Values */
-    .values {
-      padding: 2rem 0;
-    }
-
-    .values h2 {
-      text-align: center;
-      font-size: 1.8rem;
-      margin-bottom: 2rem;
-      color: #1a2c3e;
-    }
-
-    .values-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      justify-content: center;
-    }
-
-    .value-item {
-      background: white;
-      border-radius: 1rem;
-      padding: 1.5rem;
-      flex: 1 1 200px;
-      text-align: center;
-      border: 1px solid #e9edf2;
-    }
-
-    .value-icon {
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .value-item h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .value-item p {
-      font-size: 0.85rem;
-      color: #6f8da3;
-    }
-
-    /* Team */
-    .team {
-      padding: 2rem 0;
-    }
-
-    .team h2 {
-      text-align: center;
-      font-size: 1.8rem;
-      margin-bottom: 2rem;
-      color: #1a2c3e;
-    }
-
-    .team-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      justify-content: center;
-    }
-
-    .team-member {
-      background: white;
-      border-radius: 1rem;
-      padding: 1.5rem;
-      flex: 1 1 180px;
-      text-align: center;
-      border: 1px solid #e9edf2;
-    }
-
-    .avatar {
-      width: 80px;
-      height: 80px;
-      background: linear-gradient(135deg, #e0eff8, #cde0eb);
-      border-radius: 50%;
-      margin: 0 auto 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      font-weight: 500;
-      color: #1e4b6e;
-    }
-
-    .team-member h4 {
-      font-size: 1.1rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .team-title {
-      color: #2c7da0;
-      font-size: 0.8rem;
-      font-weight: 500;
-    }
-
-    /* CTA */
-    .cta {
-      padding: 2rem 0 4rem;
-    }
-
-    .cta-box {
-      background: white;
-      border-radius: 1.5rem;
-      padding: 2.5rem;
-      text-align: center;
-      border: 1px solid #e9edf2;
-    }
-
-    .cta-box h3 {
-      font-size: 1.5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .cta-box p {
-      color: #4f6e86;
-      margin-bottom: 1.5rem;
-    }
-
-    .btn-primary {
-      background: #1e4b6e;
-      color: white;
-      border: none;
-      padding: 0.75rem 1.8rem;
-      border-radius: 40px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .btn-primary:hover {
-      background: #0f3c58;
-      transform: translateY(-2px);
-    }
-
-    /* Footer */
-    .site-footer {
-      border-top: 1px solid #dce5ec;
-      padding: 2rem 0;
-      background: white;
-      margin-top: auto;
-    }
-
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      align-items: center;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    .footer-links a {
-      text-decoration: none;
-      color: #628aa3;
-      font-size: 0.85rem;
-    }
-
-    .footer-links a:hover {
-      color: #1e6a8f;
-    }
-
-    .copyright {
-      font-size: 0.8rem;
-      color: #7b99ae;
-    }
-
-    @media (max-width: 700px) {
       .container {
-        padding: 0 1.5rem;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        width: 100%;
       }
-      .about-hero h1 {
-        font-size: 2.2rem;
+
+      /* Header */
+      .site-header {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        padding: 1rem 0;
       }
+
       .nav-wrapper {
-        flex-direction: column;
-        align-items: stretch;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1.5rem;
       }
+
+      .logo {
+        font-size: 1.75rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, #1e4b6e, #2c7da0);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        text-decoration: none;
+      }
+
       .nav-links {
-        justify-content: center;
+        display: flex;
+        gap: 2rem;
+        list-style: none;
       }
-      .footer-content {
-        flex-direction: column;
+
+      .nav-links a {
+        text-decoration: none;
+        font-weight: 500;
+        color: #2c3e4e;
+        transition: color 0.2s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: #1f6392;
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 1px solid #cbdde6;
+        padding: 0.5rem 1.2rem;
+        border-radius: 40px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        color: #1e4b6e;
+      }
+
+      .btn-outline:hover {
+        background: #1e4b6e;
+        border-color: #1e4b6e;
+        color: white;
+      }
+
+      /* About Hero */
+      .about-hero {
+        padding: 4rem 0 2rem;
         text-align: center;
       }
-    }
-  </style>
-</head>
-<body>
 
-<header class="site-header">
-  <div class="container nav-wrapper">
-    <a href="#" class="logo">ClearWork</a>
-    <ul class="nav-links">
-      <li><a href="#">Home</a></li>
-      <li><a href="#" class="active">About</a></li>
-      <li><a href="#">Platform</a></li>
-      <li><a href="#">Contact</a></li>
-    </ul>
-    <button class="btn-outline">Get started</button>
-  </div>
-</header>
+      .about-hero h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        background: linear-gradient(to right, #1c3e55, #2c7da0);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        margin-bottom: 1rem;
+      }
 
-<main>
-  <div class="container about-hero">
-    <h1>About Us</h1>
-    <p>We're building tools that help teams work better, together.</p>
-  </div>
+      .about-hero p {
+        font-size: 1.2rem;
+        color: #4a6f89;
+        max-width: 650px;
+        margin: 0 auto;
+      }
 
-  <div class="container mission">
-    <div class="mission-box">
-      <h2>🎯 Our Mission</h2>
-      <p>To create simple, powerful software that helps teams focus on what truly matters — their work, not the tools.</p>
-    </div>
-  </div>
+      /* Mission Box */
+      .mission {
+        padding: 2rem 0;
+      }
 
-  <div class="container story">
-    <div class="story-content">
-      <h2>Our Story</h2>
-      <p>ClearWork started in 2020 with a simple idea: workplace software shouldn't be complicated. We saw teams struggling with bloated tools that slowed them down instead of helping them move faster.</p>
-      <p>We built ClearWork for ourselves first, and when others asked to use it, we knew we were onto something. Today, thousands of teams rely on ClearWork to stay organized, collaborate seamlessly, and get work done.</p>
-      <p>We remain independent and committed to keeping our product simple, intuitive, and focused on real user needs.</p>
-    </div>
-  </div>
+      .mission-box {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 2.5rem;
+        text-align: center;
+        border: 1px solid #e9edf2;
+      }
 
-  <div class="container values">
-    <h2>What We Believe</h2>
-    <div class="values-grid">
-      <div class="value-item">
-        <div class="value-icon">✨</div>
-        <h3>Simplicity</h3>
-        <p>Less is more. We strip away complexity to reveal what's essential.</p>
+      .mission-box h2 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        color: #1a2c3e;
+      }
+
+      .mission-box p {
+        font-size: 1.1rem;
+        color: #4f6e86;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      /* Story Section */
+      .story {
+        padding: 2rem 0;
+      }
+
+      .story-content {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 2rem;
+        border: 1px solid #e9edf2;
+      }
+
+      .story-content h2 {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+        color: #1a2c3e;
+      }
+
+      .story-content p {
+        color: #3a5468;
+        margin-bottom: 1rem;
+        line-height: 1.7;
+      }
+
+      /* Values */
+      .values {
+        padding: 2rem 0;
+      }
+
+      .values h2 {
+        text-align: center;
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+        color: #1a2c3e;
+      }
+
+      .values-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        justify-content: center;
+      }
+
+      .value-item {
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        flex: 1 1 200px;
+        text-align: center;
+        border: 1px solid #e9edf2;
+      }
+
+      .value-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .value-item h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .value-item p {
+        font-size: 0.85rem;
+        color: #6f8da3;
+      }
+
+      /* Team */
+      .team {
+        padding: 2rem 0;
+      }
+
+      .team h2 {
+        text-align: center;
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+        color: #1a2c3e;
+      }
+
+      .team-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        justify-content: center;
+      }
+
+      .team-member {
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        flex: 1 1 180px;
+        text-align: center;
+        border: 1px solid #e9edf2;
+      }
+
+      .avatar {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #e0eff8, #cde0eb);
+        border-radius: 50%;
+        margin: 0 auto 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        font-weight: 500;
+        color: #1e4b6e;
+      }
+
+      .team-member h4 {
+        font-size: 1.1rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .team-title {
+        color: #2c7da0;
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      /* CTA */
+      .cta {
+        padding: 2rem 0 4rem;
+      }
+
+      .cta-box {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 2.5rem;
+        text-align: center;
+        border: 1px solid #e9edf2;
+      }
+
+      .cta-box h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .cta-box p {
+        color: #4f6e86;
+        margin-bottom: 1.5rem;
+      }
+
+      .btn-primary {
+        background: #1e4b6e;
+        color: white;
+        border: none;
+        padding: 0.75rem 1.8rem;
+        border-radius: 40px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .btn-primary:hover {
+        background: #0f3c58;
+        transform: translateY(-2px);
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid #dce5ec;
+        padding: 2rem 0;
+        background: white;
+        margin-top: auto;
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: center;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+        color: #628aa3;
+        font-size: 0.85rem;
+      }
+
+      .footer-links a:hover {
+        color: #1e6a8f;
+      }
+
+      .copyright {
+        font-size: 0.8rem;
+        color: #7b99ae;
+      }
+
+      @media (max-width: 700px) {
+        .container {
+          padding: 0 1.5rem;
+        }
+        .about-hero h1 {
+          font-size: 2.2rem;
+        }
+        .nav-wrapper {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .nav-links {
+          justify-content: center;
+        }
+        .footer-content {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrapper">
+        <a href="#" class="logo">ClearWork</a>
+        <ul class="nav-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#" class="active">About</a></li>
+          <li><a href="#">Platform</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+        <button class="btn-outline">Get started</button>
       </div>
-      <div class="value-item">
-        <div class="value-icon">🤝</div>
-        <h3>Trust</h3>
-        <p>We're transparent, honest, and always put users first.</p>
-      </div>
-      <div class="value-item">
-        <div class="value-icon">⚡</div>
-        <h3>Speed</h3>
-        <p>Fast tools for fast teams. Every second counts.</p>
-      </div>
-      <div class="value-item">
-        <div class="value-icon">🌱</div>
-        <h3>Growth</h3>
-        <p>We learn, adapt, and improve every single day.</p>
-      </div>
-    </div>
-  </div>
+    </header>
 
-  <div class="container team">
-    <h2>Meet the Team</h2>
-    <div class="team-grid">
-      <div class="team-member">
-        <div class="avatar">MJ</div>
-        <h4>Michael Jiang</h4>
-        <div class="team-title">Co-founder & CEO</div>
+    <main>
+      <div class="container about-hero">
+        <h1>More About Us</h1>
+        <p>We're building tools that help teams work better, together.</p>
       </div>
-      <div class="team-member">
-        <div class="avatar">SR</div>
-        <h4>Sarah Reyes</h4>
-        <div class="team-title">Co-founder & CTO</div>
-      </div>
-      <div class="team-member">
-        <div class="avatar">DT</div>
-        <h4>David Thompson</h4>
-        <div class="team-title">Head of Product</div>
-      </div>
-      <div class="team-member">
-        <div class="avatar">EC</div>
-        <h4>Elena Costa</h4>
-        <div class="team-title">Customer Success</div>
-      </div>
-    </div>
-  </div>
 
-  <div class="container cta">
-    <div class="cta-box">
-      <h3>Join us on this journey</h3>
-      <p>We're always looking for passionate people to join our team.</p>
-      <button class="btn-primary">View careers →</button>
-    </div>
-  </div>
-</main>
+      <div class="container mission">
+        <div class="mission-box">
+          <h2>🎯 Our Mission</h2>
+          <p>
+            To create simple, powerful software that helps teams focus on what
+            truly matters — their work, not the tools.
+          </p>
+        </div>
+      </div>
 
-<footer class="site-footer">
-  <div class="container footer-content">
-    <div class="copyright">© 2025 ClearWork. All rights reserved.</div>
-    <div class="footer-links">
-      <a href="#">Privacy</a>
-      <a href="#">Terms</a>
-      <a href="#">Contact</a>
-    </div>
-  </div>
-</footer>
+      <div class="container story">
+        <div class="story-content">
+          <h2>Our Story</h2>
+          <p>
+            ClearWork started in 2020 with a simple idea: workplace software
+            shouldn't be complicated. We saw teams struggling with bloated tools
+            that slowed them down instead of helping them move faster.
+          </p>
+          <p>
+            We built ClearWork for ourselves first, and when others asked to use
+            it, we knew we were onto something. Today, thousands of teams rely
+            on ClearWork to stay organized, collaborate seamlessly, and get work
+            done.
+          </p>
+          <p>
+            We remain independent and committed to keeping our product simple,
+            intuitive, and focused on real user needs.
+          </p>
+        </div>
+      </div>
 
-</body>
+      <div class="container values">
+        <h2>What We Believe</h2>
+        <div class="values-grid">
+          <div class="value-item">
+            <div class="value-icon">✨</div>
+            <h3>Simplicity</h3>
+            <p>
+              Less is more. We strip away complexity to reveal what's essential.
+            </p>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🤝</div>
+            <h3>Trust</h3>
+            <p>We're transparent, honest, and always put users first.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">⚡</div>
+            <h3>Speed</h3>
+            <p>Fast tools for fast teams. Every second counts.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🌱</div>
+            <h3>Growth</h3>
+            <p>We learn, adapt, and improve every single day.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container team">
+        <h2>Meet the Team</h2>
+        <div class="team-grid">
+          <div class="team-member">
+            <div class="avatar">MJ</div>
+            <h4>Michael Jiang</h4>
+            <div class="team-title">Co-founder & CEO</div>
+          </div>
+          <div class="team-member">
+            <div class="avatar">SR</div>
+            <h4>Sarah Reyes</h4>
+            <div class="team-title">Co-founder & CTO</div>
+          </div>
+          <div class="team-member">
+            <div class="avatar">DT</div>
+            <h4>David Thompson</h4>
+            <div class="team-title">Head of Product</div>
+          </div>
+          <div class="team-member">
+            <div class="avatar">EC</div>
+            <h4>Elena Costa</h4>
+            <div class="team-title">Customer Success</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container cta">
+        <div class="cta-box">
+          <h3>Join us on this journey</h3>
+          <p>We're always looking for passionate people to join our team.</p>
+          <button class="btn-primary">View careers →</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <div class="copyright">© 2025 ClearWork. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>
