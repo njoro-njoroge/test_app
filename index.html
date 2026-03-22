@@ -1,0 +1,769 @@
+Here is a simple, professional test homepage created with HTML and CSS, using no
+images. ```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Profession | ClearWork</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(145deg, #f4f7fc 0%, #eef2f5 100%);
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        line-height: 1.5;
+        color: #1a2c3e;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Modern, clean container */
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        width: 100%;
+      }
+
+      /* ========== HEADER / NAVIGATION ========== */
+      .site-header {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        padding: 1rem 0;
+      }
+
+      .nav-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+
+      .logo-area {
+        display: flex;
+        align-items: baseline;
+        gap: 0.25rem;
+      }
+
+      .logo {
+        font-size: 1.75rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, #1e4b6e, #2c7da0);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        text-decoration: none;
+      }
+
+      .logo-badge {
+        font-size: 0.8rem;
+        font-weight: 500;
+        background: #eef2ff;
+        color: #1e4b6e;
+        padding: 0.2rem 0.6rem;
+        border-radius: 40px;
+        margin-left: 0.5rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        font-weight: 500;
+        color: #2c3e4e;
+        transition: color 0.2s ease;
+        font-size: 1rem;
+      }
+
+      .nav-links a:hover {
+        color: #1f6392;
+      }
+
+      .btn-outline-light {
+        background: transparent;
+        border: 1px solid #cbdde6;
+        padding: 0.5rem 1.2rem;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        color: #1e4b6e;
+      }
+
+      .btn-outline-light:hover {
+        background: #1e4b6e;
+        border-color: #1e4b6e;
+        color: white;
+      }
+
+      /* ========== HERO SECTION ========== */
+      .hero {
+        padding: 4rem 0 3rem 0;
+      }
+
+      .hero-grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 3rem;
+      }
+
+      .hero-content {
+        flex: 1.2;
+        min-width: 260px;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        background: #e0f0f8;
+        padding: 0.3rem 1rem;
+        border-radius: 30px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #146b3a;
+        letter-spacing: 0.3px;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-content h1 {
+        font-size: 3.2rem;
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        background: linear-gradient(to right, #1c3e55, #2c7da0);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        margin-bottom: 1.2rem;
+      }
+
+      .hero-description {
+        font-size: 1.2rem;
+        color: #3a5468;
+        max-width: 90%;
+        margin-bottom: 2rem;
+        border-left: 3px solid #7fafc7;
+        padding-left: 1.2rem;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        background: #1e4b6e;
+        color: white;
+        border: none;
+        padding: 0.85rem 2rem;
+        border-radius: 48px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.25s;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+      }
+
+      .btn-primary:hover {
+        background: #0f3c58;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 20px -12px rgba(30, 75, 110, 0.3);
+      }
+
+      .btn-secondary {
+        background: white;
+        border: 1px solid #cbdde6;
+        padding: 0.85rem 2rem;
+        border-radius: 48px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        color: #1e4b6e;
+      }
+
+      .btn-secondary:hover {
+        background: #f8fafc;
+        border-color: #9bb7c9;
+      }
+
+      .hero-stats {
+        flex: 0.9;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(2px);
+        border-radius: 2rem;
+        padding: 2rem;
+        box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+      }
+
+      .stat-grid {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .stat-card {
+        text-align: center;
+        flex: 1;
+      }
+
+      .stat-number {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #1c5d7e;
+        line-height: 1.2;
+      }
+
+      .stat-label {
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #5b7e97;
+      }
+
+      .divider-light {
+        width: 2px;
+        background: #cde1ec;
+        margin: 0 0.5rem;
+      }
+
+      /* ========== FEATURE SECTION ========== */
+      .features {
+        padding: 5rem 0 4rem;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 3.5rem;
+      }
+
+      .section-title h2 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #1a2c3e;
+        margin-bottom: 0.75rem;
+      }
+
+      .section-title p {
+        color: #4a6f89;
+        max-width: 580px;
+        margin: 0 auto;
+      }
+
+      .feature-cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: center;
+      }
+
+      .card {
+        background: white;
+        border-radius: 1.75rem;
+        padding: 2rem 1.8rem;
+        flex: 1 1 280px;
+        transition: all 0.25s ease;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02);
+        border: 1px solid #e9edf2;
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 24px 36px -12px rgba(0, 0, 0, 0.1);
+        border-color: #cde0eb;
+      }
+
+      .icon-circle {
+        width: 56px;
+        height: 56px;
+        background: #eaf4fa;
+        border-radius: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+      }
+
+      /* icon using pure CSS / pseudo / SVG-free but text based */
+      .icon-symbol {
+        font-size: 1.8rem;
+        font-weight: 500;
+      }
+
+      .card h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+
+      .card p {
+        color: #4f6e86;
+        line-height: 1.5;
+      }
+
+      .card-link {
+        margin-top: 1.5rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 500;
+        color: #1e6a8f;
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+
+      /* ========== TESTIMONIAL / QUOTE SECTION ========== */
+      .testimonial {
+        background: #ffffffdd;
+        backdrop-filter: blur(4px);
+        border-radius: 2rem;
+        margin: 2rem 0 3rem;
+        padding: 3rem 2.5rem;
+        box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(150, 180, 200, 0.2);
+      }
+
+      .quote {
+        font-size: 1.5rem;
+        font-weight: 450;
+        line-height: 1.4;
+        color: #1f3d51;
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 1.5rem;
+      }
+
+      .author {
+        text-align: center;
+        font-weight: 600;
+        color: #2c7da0;
+        letter-spacing: 0.3px;
+      }
+
+      /* ========== CALL TO ACTION ========== */
+      .cta-section {
+        background: linear-gradient(115deg, #eef2f7 0%, #e4ecf3 100%);
+        border-radius: 2rem;
+        padding: 3rem 2rem;
+        text-align: center;
+        margin: 2rem 0 4rem;
+      }
+
+      .cta-section h3 {
+        font-size: 1.9rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      .cta-section p {
+        max-width: 550px;
+        margin: 0 auto 2rem;
+        color: #2f5e7c;
+      }
+
+      .cta-btn-group {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      /* ========== FOOTER ========== */
+      .site-footer {
+        border-top: 1px solid #dce5ec;
+        padding: 2.5rem 0 2rem;
+        margin-top: auto;
+        background: white;
+      }
+
+      .footer-grid {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 2rem;
+      }
+
+      .footer-brand p {
+        color: #5f7e96;
+        margin-top: 0.5rem;
+        font-size: 0.85rem;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 3rem;
+        flex-wrap: wrap;
+      }
+
+      .link-col h4 {
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: #1e3e55;
+      }
+
+      .link-col ul {
+        list-style: none;
+      }
+
+      .link-col li {
+        margin-bottom: 0.6rem;
+      }
+
+      .link-col a {
+        text-decoration: none;
+        color: #628aa3;
+        font-size: 0.85rem;
+        transition: color 0.2s;
+      }
+
+      .link-col a:hover {
+        color: #1e6a8f;
+      }
+
+      .copyright {
+        text-align: center;
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #e2e9f0;
+        font-size: 0.8rem;
+        color: #7b99ae;
+      }
+
+      /* responsiveness */
+      @media (max-width: 800px) {
+        .container {
+          padding: 0 1.5rem;
+        }
+        .hero-content h1 {
+          font-size: 2.4rem;
+        }
+        .hero-description {
+          max-width: 100%;
+        }
+        .hero-grid {
+          flex-direction: column;
+        }
+        .nav-wrapper {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .nav-links {
+          justify-content: center;
+        }
+        .quote {
+          font-size: 1.2rem;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .feature-cards {
+          flex-direction: column;
+        }
+        .stat-grid {
+          flex-direction: column;
+          gap: 1.2rem;
+        }
+        .footer-grid {
+          flex-direction: column;
+          gap: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrapper">
+        <div class="logo-area">
+          <a href="#" class="logo">ClearWork</a>
+          <span class="logo-badge">beta</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="#">Solutions</a></li>
+          <li><a href="#">Platform</a></li>
+          <li><a href="#">Resources</a></li>
+          <li><a href="#">Company</a></li>
+        </ul>
+        <button class="btn-outline-light">Contact sales</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero section -->
+      <div class="container hero">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <span class="hero-badge">✨ Precision meets simplicity</span>
+            <h1>Modern workspace<br />for ambitious teams</h1>
+            <div class="hero-description">
+              Streamline collaboration, track goals, and accelerate delivery —
+              all in one professional hub.
+            </div>
+            <div class="hero-buttons">
+              <button class="btn-primary">Start free trial →</button>
+              <button class="btn-secondary">See live demo</button>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-grid">
+              <div class="stat-card">
+                <div class="stat-number">94%</div>
+                <div class="stat-label">faster workflow</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">12k+</div>
+                <div class="stat-label">active teams</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">4.9</div>
+                <div class="stat-label">client rating</div>
+              </div>
+            </div>
+            <div
+              style="
+                margin-top: 1.5rem;
+                border-top: 1px dashed #cde0ea;
+                padding-top: 1rem;
+                font-size: 0.75rem;
+                text-align: center;
+                color: #608aa5;
+              "
+            >
+              Trusted by industry leaders worldwide
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features (no images, pure icon text) -->
+      <div class="container features">
+        <div class="section-title">
+          <h2>Designed for performance</h2>
+          <p>
+            Everything you need to scale ideas into results — clean, modular,
+            and reliable.
+          </p>
+        </div>
+        <div class="feature-cards">
+          <div class="card">
+            <div class="icon-circle">
+              <span class="icon-symbol">⚡</span>
+            </div>
+            <h3>Lightning insights</h3>
+            <p>
+              Real-time dashboards and custom analytics help you spot
+              opportunities instantly.
+            </p>
+            <a href="#" class="card-link">Learn more →</a>
+          </div>
+          <div class="card">
+            <div class="icon-circle">
+              <span class="icon-symbol">🔐</span>
+            </div>
+            <h3>Enterprise-grade</h3>
+            <p>
+              Bank-level encryption, SSO, and audit logs keep your data secure
+              and compliant.
+            </p>
+            <a href="#" class="card-link">Learn more →</a>
+          </div>
+          <div class="card">
+            <div class="icon-circle">
+              <span class="icon-symbol">🤝</span>
+            </div>
+            <h3>Seamless sync</h3>
+            <p>
+              Integrate with Slack, GitHub, and 100+ tools — no friction, full
+              visibility.
+            </p>
+            <a href="#" class="card-link">Learn more →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial section (image-free) -->
+      <div class="container">
+        <div class="testimonial">
+          <div class="quote">
+            “ClearWork redefined how we manage cross-functional initiatives. The
+            clarity and professional UI allowed our team to focus on what truly
+            matters.”
+          </div>
+          <div class="author">
+            — Sophia Chen, Director of Product @ Vectra Labs
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional value row: simple metrics without images -->
+      <div class="container">
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+          "
+        >
+          <div
+            style="
+              flex: 1;
+              min-width: 180px;
+              background: white;
+              border-radius: 1.5rem;
+              padding: 1.8rem;
+              border: 1px solid #eef3f8;
+            "
+          >
+            <div style="font-size: 2rem; font-weight: 800; color: #2c7da0">
+              0%
+            </div>
+            <div style="font-weight: 600; margin-top: 0.5rem">Hidden fees</div>
+            <div style="font-size: 0.85rem; color: #6f8da3">
+              Transparent pricing, no surprises.
+            </div>
+          </div>
+          <div
+            style="
+              flex: 1;
+              min-width: 180px;
+              background: white;
+              border-radius: 1.5rem;
+              padding: 1.8rem;
+              border: 1px solid #eef3f8;
+            "
+          >
+            <div style="font-size: 2rem; font-weight: 800; color: #2c7da0">
+              24/7
+            </div>
+            <div style="font-weight: 600; margin-top: 0.5rem">
+              Priority support
+            </div>
+            <div style="font-size: 0.85rem; color: #6f8da3">
+              Human experts, always available.
+            </div>
+          </div>
+          <div
+            style="
+              flex: 1;
+              min-width: 180px;
+              background: white;
+              border-radius: 1.5rem;
+              padding: 1.8rem;
+              border: 1px solid #eef3f8;
+            "
+          >
+            <div style="font-size: 2rem; font-weight: 800; color: #2c7da0">
+              30d
+            </div>
+            <div style="font-weight: 600; margin-top: 0.5rem">
+              Risk-free trial
+            </div>
+            <div style="font-size: 0.85rem; color: #6f8da3">
+              Full access, cancel anytime.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA area -->
+      <div class="container">
+        <div class="cta-section">
+          <h3>Ready to elevate your workflow?</h3>
+          <p>
+            Join thousands of professionals who trust ClearWork for modern
+            execution.
+          </p>
+          <div class="cta-btn-group">
+            <button class="btn-primary" style="background: #2c7da0">
+              Get started free
+            </button>
+            <button class="btn-secondary">Talk to specialist</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div
+            class="logo"
+            style="font-size: 1.4rem; background: none; color: #1e4b6e"
+          >
+            ClearWork
+          </div>
+          <p>
+            Professional toolkit for modern teams.<br />© 2025 ClearWork, Inc.
+          </p>
+        </div>
+        <div class="footer-links">
+          <div class="link-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="#">Features</a></li>
+              <li><a href="#">Pricing</a></li>
+              <li><a href="#">Roadmap</a></li>
+            </ul>
+          </div>
+          <div class="link-col">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="#">Documentation</a></li>
+              <li><a href="#">Guides</a></li>
+              <li><a href="#">Status</a></li>
+            </ul>
+          </div>
+          <div class="link-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="container copyright">
+        <span
+          >No images used — pure HTML/CSS. Designed for clarity and professional
+          look.</span
+        >
+      </div>
+    </footer>
+  </body>
+</html>
